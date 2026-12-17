@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zinapoya o‘quv markazi</title>
+<meta name="description" content="Ingliz tili, matematika va dasturlash kurslari. Kichik guruhlar, tajribali ustozlar va har oy natija tahlili.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zinapoya o‘quv markazi">
+<meta property="og:description" content="Ingliz tili, matematika va dasturlash kurslari. Kichik guruhlar, tajribali ustozlar va har oy natija tahlili.">
+<meta property="og:locale" content="uz_UZ">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="w">
+<a class="logo" href="#">Zinapoya</a>
+<button class="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="site-links"><span></span><span></span><span></span></button>
+<div class="links" id="site-links"><a href="#kurslar">Kurslar</a><a href="#ustozlar">Ustozlar</a><a href="#savollar">Savollar</a></div>
+<a class="btn" href="#ariza">Ariza qoldirish</a>
+</nav></header>
+
+<main>
+<section class="w hero">
+<div>
+<h1>Bilimga zinama-zina ko‘tariling</h1>
+<p>Ingliz tili, matematika va dasturlash kurslari. Kichik guruhlar, tajribali ustozlar va har oy natija tahlili.</p>
+<a class="btn" href="#kurslar">Kurslarni ko‘rish</a>
+</div>
+<div class="stairs" aria-label="O‘qish bosqichlari">
+<div style="height:40%">Sinov darsi</div><div style="height:60%">Asoslar</div><div style="height:80%">Amaliyot</div><div style="height:100%">Natija</div>
+</div>
+</section>
+
+<section class="w" id="kurslar">
+<h2>Kurslarimiz</h2>
+<div class="tabs">
+<button data-f="all" aria-pressed="true">Hammasi</button><button data-f="til" aria-pressed="false">Tillar</button><button data-f="it" aria-pressed="false">IT</button><button data-f="fan" aria-pressed="false">Fanlar</button>
+</div>
+<div class="grid">
+<article class="c" data-c="til"><h3>Ingliz tili va IELTS</h3><p>Boshlang‘ich darajadan imtihonga tayyorgarlikkacha. Haftasiga 3 kun.</p><span class="price">450 000 so‘m / oy</span></article>
+<article class="c" data-c="til"><h3>Rus tili</h3><p>So‘zlashuvga urg‘u berilgan darslar. Haftasiga 3 kun.</p><span class="price">380 000 so‘m / oy</span></article>
+<article class="c" data-c="it"><h3>Frontend dasturlash</h3><p>HTML, CSS, JavaScript va React. Kurs oxirida shaxsiy loyiha.</p><span class="price">700 000 so‘m / oy</span></article>
+<article class="c" data-c="it"><h3>Grafik dizayn</h3><p>Figma va Photoshop bilan amaliy ishlar, portfolio tayyorlash.</p><span class="price">600 000 so‘m / oy</span></article>
+<article class="c" data-c="fan"><h3>Matematika</h3><p>Maktab dasturi va oliygohga kirish imtihonlari uchun.</p><span class="price">400 000 so‘m / oy</span></article>
+<article class="c" data-c="fan"><h3>Fizika</h3><p>Nazariya va masalalar yechish mashg‘ulotlari.</p><span class="price">400 000 so‘m / oy</span></article>
+</div>
+</section>
+
+<section class="band" id="ustozlar"><div class="w">
+<h2>Ustozlarimiz</h2>
+<div class="grid">
+<div class="c"><h3>Dilnoza Karimova</h3><p>Ingliz tili. IELTS guruhlari rahbari.</p></div>
+<div class="c"><h3>Jasur Aliyev</h3><p>Dasturlash. Veb ilovalar ustida ishlaydi.</p></div>
+<div class="c"><h3>Malika Yusupova</h3><p>Matematika. Abituriyentlar bilan shug‘ullanadi.</p></div>
+</div>
+</div></section>
+
+<section class="w" id="savollar">
+<h2>Ko‘p beriladigan savollar</h2>
+<details><summary>Sinov darsi bormi?</summary>Ha, birinchi dars bepul.</details>
+<details><summary>Guruhda nechta o‘quvchi bo‘ladi?</summary>8 tadan 12 tagacha.</details>
+<details><summary>Qaysi yoshdan qabul qilinadi?</summary>10 yoshdan boshlab. Kattalar uchun alohida guruhlar bor.</details>
+</section>
+
+<section class="w" id="ariza">
+<h2>Bepul sinov darsiga yoziling</h2>
+<form id="f">
+<input name="name" required maxlength="80" autocomplete="name" placeholder="Ismingiz" aria-label="Ismingiz">
+<input name="phone" required type="tel" maxlength="25" autocomplete="tel" placeholder="Telefon raqamingiz" aria-label="Telefon raqamingiz">
+<select name="course" aria-label="Kurs"><option>Ingliz tili va IELTS</option><option>Rus tili</option><option>Frontend dasturlash</option><option>Grafik dizayn</option><option>Matematika</option><option>Fizika</option></select>
+<div class="honeypot" aria-hidden="true"><label for="website">Sayt</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Ariza yuborish</button>
+<p id="ok" role="status" aria-live="polite"></p>
+</form>
+</section>
+</main>
+
+<footer><div class="w">
+<p class="logo">Zinapoya</p>
+<p>Toshkent shahri. Telefon: +998 71 000 00 00<br>Dushanbadan shanbagacha, 9:00 dan 20:00 gacha</p>
+<p>© 2026 Zinapoya o‘quv markazi</p>
+</div></footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
