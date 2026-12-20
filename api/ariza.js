@@ -1,3 +1,5 @@
+const { getDatabaseConfig, supabase } = require('../lib/server');
+
 const allowedCourses = new Set([
   'Ingliz tili va IELTS',
   'Rus tili',
@@ -42,10 +44,30 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ success: false, error: 'Ro‘yxatdan kursni tanlang.' });
   }
 
+  let config;
+  try {
+    config = getDatabaseConfig();
+    await supabase(config, 'applications', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        name: name.trim(),
+        phone: phone.trim(),
+        course,
+      }),
+    });
+  } catch (error) {
+    console.error('Arizani ma’lumotlar bazasiga saqlab bo‘lmadi:', error);
+    return res.status(error.statusCode || 503).json({
+      success: false,
+      error: 'Arizani saqlab bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring.',
+    });
+  }
+
   const { BOT_TOKEN, CHAT_ID } = process.env;
   if (!BOT_TOKEN || !CHAT_ID) {
     console.error('Telegram bot sozlamalari kiritilmagan.');
-    return res.status(500).json({ success: false, error: 'Server sozlamalari tayyor emas. Keyinroq urinib ko‘ring.' });
+    return res.status(200).json({ success: true, telegramNotified: false });
   }
 
   try {
@@ -61,12 +83,12 @@ module.exports = async function handler(req, res) {
 
     if (!telegramResponse.ok || telegramResult.ok !== true) {
       console.error('Telegram arizani qabul qilmadi.');
-      return res.status(502).json({ success: false, error: 'Arizani yuborishda xatolik yuz berdi. Birozdan so‘ng urinib ko‘ring.' });
+      return res.status(200).json({ success: true, telegramNotified: false });
     }
 
-    return res.status(200).json({ success: true });
+    return res.status(200).json({ success: true, telegramNotified: true });
   } catch (error) {
-    console.error('Telegram xizmatiga ulanish muvaffaqiyatsiz tugadi.', error);
-    return res.status(502).json({ success: false, error: 'Hozir arizani yuborib bo‘lmadi. Birozdan so‘ng urinib ko‘ring.' });
+    console.error('Telegram xizmatiga ulanish muvaffaqiyatsiz tugadi.');
+    return res.status(200).json({ success: true, telegramNotified: false });
   }
 };

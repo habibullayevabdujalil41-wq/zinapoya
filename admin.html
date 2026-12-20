@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Zinapoya o‘quv markazi administrator sahifasi.">
+<title>Administrator — Zinapoya</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+<main class="admin-shell">
+  <header class="admin-top">
+    <div>
+      <a class="logo" href="/">Zinapoya</a>
+      <p>Administrator sahifasi</p>
+    </div>
+    <a href="/" aria-label="Asosiy sahifaga qaytish">Asosiy sahifa</a>
+  </header>
+
+  <section class="admin-card" id="login-view">
+    <h1>Administrator kirishi</h1>
+    <p class="admin-subtitle">Davom etish uchun emailingiz va parolingizni kiriting yoki passkey’dan foydalaning.</p>
+    <p class="admin-subtitle">Birinchi safar parol bilan kiring, keyin hisobingizga qurilma passkey’ini qo‘shing.</p>
+    <form class="admin-form" id="login-form" method="post">
+      <label>Email
+        <input id="admin-email" name="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Parol
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn" type="submit">Parol bilan kirish</button>
+    </form>
+    <div class="admin-actions">
+      <button class="btn passkey-button" id="passkey-login" type="button">
+        <span class="passkey-icon" aria-hidden="true">◎</span>
+        Face ID / Windows Hello / Android bilan kirish
+      </button>
+    </div>
+    <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="admin-card" id="dashboard" hidden>
+    <div class="admin-top">
+      <div>
+        <h1>Arizalar</h1>
+        <p id="signed-in-email" class="admin-subtitle"></p>
+      </div>
+      <button class="btn" id="logout" type="button">Chiqish</button>
+    </div>
+    <div class="admin-actions">
+      <button class="btn" id="add-passkey" type="button">Bu qurilmada biometrik passkey yoqish</button>
+      <button class="btn" id="refresh-applications" type="button">Arizalarni yangilash</button>
+    </div>
+    <p class="admin-message" id="dashboard-message" role="status" aria-live="polite"></p>
+    <div class="application-list" id="application-list" aria-live="polite"></div>
+  </section>
+</main>
+<script src="admin.js" defer></script>
+</body>
+</html>

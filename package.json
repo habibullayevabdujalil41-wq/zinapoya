@@ -1,0 +1,11 @@
+{
+  "name": "zinapoya-oquv-markazi",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^14.2.0"
+  }
+}

@@ -46,3 +46,25 @@ footer{background:#14215c;color:#dfe4ff;padding:40px 0}
   .links{display:none;position:absolute;top:100%;left:20px;right:20px;padding:16px;background:var(--card);border-radius:10px;box-shadow:0 8px 24px #14215c22;flex-direction:column;gap:12px}
   .links.open{display:flex}
 }
+.admin-page{min-height:100vh;padding:48px 20px}
+.admin-shell{width:min(760px,100%);margin:0 auto}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+.admin-top p,.admin-subtitle{color:var(--mute)}
+.admin-card{background:var(--card);padding:28px;border-radius:16px;box-shadow:0 12px 36px #14215c12;margin-bottom:20px}
+.admin-card h1,.admin-card h2{margin-bottom:14px}
+.admin-form{display:grid;gap:14px;max-width:440px}
+.admin-form label{display:grid;gap:6px;font-weight:600}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.passkey-button{display:inline-flex;align-items:center;gap:9px}
+.passkey-icon{display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffff99;border-radius:50%;font-size:20px;line-height:1}
+.admin-message{min-height:1.6em;margin-top:12px;color:var(--mute)}
+.admin-message[data-kind=error]{color:#b42318}
+.admin-message[data-kind=success]{color:#147a3d}
+.application-list{display:grid;gap:14px}
+.application-item{background:var(--bg);padding:18px;border-radius:12px}
+.application-item h3{margin-bottom:8px}
+.application-item p{margin:4px 0;color:var(--mute);overflow-wrap:anywhere}
+.application-status{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:#e6eaff;color:var(--ink);font-size:.9rem}
+.application-empty{color:var(--mute);padding:12px 0}
+.admin-page [hidden]{display:none!important}
+@media(max-width:520px){.admin-page{padding:24px 14px}.admin-card{padding:20px}.admin-top{align-items:flex-start}}

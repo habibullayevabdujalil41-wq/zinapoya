@@ -71,7 +71,9 @@ form.addEventListener('submit', async (event) => {
       throw new Error(result.error || 'Arizani yuborib bo‘lmadi. Qayta urinib ko‘ring.');
     }
 
-    status.textContent = 'Rahmat! Arizangiz qabul qilindi.';
+    status.textContent = result.telegramNotified
+      ? 'Rahmat! Arizangiz qabul qilindi.'
+      : 'Rahmat! Arizangiz qabul qilindi, lekin Telegramga xabar yuborilmadi.';
     form.reset();
   } catch (error) {
     status.textContent = error instanceof Error
